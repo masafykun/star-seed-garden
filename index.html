@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#91e6ff">
+  <meta name="description" content="星の種を集めて大樹を育てる、子ども向けWebGLゲーム">
+  <title>ほしのたねの庭</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main id="game">
+    <div id="scene" aria-label="ほしのたねの庭 3Dゲーム"></div>
+
+    <header class="hud">
+      <div class="brand">
+        <span>STAR SEED GARDEN</span>
+        <h1>ほしのたねの庭</h1>
+      </div>
+      <div class="score" aria-live="polite">
+        <span class="star-symbol">★</span>
+        <strong id="score">0</strong><i>/</i><span id="goal">10</span>
+      </div>
+      <div class="hud-actions">
+        <button id="sound" class="icon-button" type="button" aria-label="音を切り替える" title="音を切り替える">♪</button>
+        <button id="pause" class="icon-button" type="button" aria-label="一時停止" title="一時停止">Ⅱ</button>
+      </div>
+    </header>
+
+    <div class="growth-meter" aria-label="大樹の成長">
+      <span>ちいさな芽</span>
+      <div><i id="growth"></i></div>
+      <span>ほしの大樹</span>
+    </div>
+
+    <div class="compass" id="compass" aria-hidden="true"><span>★</span></div>
+
+    <div class="joystick" id="joystick" aria-label="移動スティック">
+      <div class="joystick-knob"></div>
+    </div>
+
+    <section class="modal intro" id="intro" aria-labelledby="intro-title">
+      <div class="mascot-preview" aria-hidden="true"><span></span><i></i><b></b></div>
+      <p>ちいさな ひかりの ものがたり</p>
+      <h2 id="intro-title">ほしのたねを<br>あつめよう！</h2>
+      <p class="intro-copy">庭を歩いて、きらきら光る星を見つけよう。<br>集めるたびに、大樹がすくすく育つよ。</p>
+      <button id="start" class="primary-button" type="button">あそぶ <span>▶</span></button>
+      <p class="keys"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> または 画面をタップ</p>
+    </section>
+
+    <section class="modal paused" id="paused" aria-labelledby="pause-title" hidden>
+      <p>ひとやすみ</p>
+      <h2 id="pause-title">庭も待ってるよ</h2>
+      <button id="resume" class="primary-button" type="button">つづける <span>▶</span></button>
+      <button id="restart-pause" class="text-button" type="button">はじめから</button>
+    </section>
+
+    <section class="modal complete" id="complete" aria-labelledby="complete-title" hidden>
+      <p>GARDEN COMPLETE!</p>
+      <h2 id="complete-title">ほしの大樹が<br>そだったよ！</h2>
+      <div class="result-stars" aria-hidden="true">★ ★ ★</div>
+      <button id="again" class="primary-button" type="button">もういちど <span>↻</span></button>
+    </section>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="loading" id="loading" role="status"><span>★</span><p>庭をそだてています...</p></div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

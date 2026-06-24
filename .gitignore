@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# AI working docs (do not publish)
+CLAUDE.md
+BUILD_LOG.md
+.claude/
+
+# OS
+.DS_Store
